@@ -4,53 +4,71 @@ A Claude skill that turns Claude into a rigorous tutor. Instead of explaining a 
 
 Good for: understanding a bug fix, a feature, a refactor, an unfamiliar codebase, or a design decision you only half-followed.
 
-Based on a teacher prompt going around from the Anthropic team, repackaged as a portable skill.
+## Origin
+
+Based on [this prompt](https://x.com/trq212/status/1929601938046013586) shared by Thariq (@trq212) from Anthropic — originally from Suzanne, who uses it to stay in the loop with Claude and fully understand the work being done. Repackaged here as a portable, installable Claude skill.
 
 ## What it does
 
-- Teaches one stage at a time, confirming mastery before moving on
-- Asks you to restate your current understanding first, then fills the gaps
-- Keeps a running checklist covering the problem, the solution, and the broader impact
-- Drills into the *why*, not just the *what* and *how*
-- Quizzes you with open-ended and multiple-choice questions, answer hidden until you commit
-- Supports `eli5` / `eli14` / `elii` (explain like I'm five / fourteen / an intern)
-- Won't end the session until every checklist item is demonstrably understood
+- **Incremental teaching** — one stage at a time, confirming mastery before moving on
+- **Starts where you are** — asks you to restate your current understanding first, then fills the gaps
+- **Running checklist** — tracks everything you need to understand: the problem, the solution, and the broader impact
+- **Drills into the why** — not just the *what* and *how*, but the *why* beneath the why
+- **Quizzes you** — open-ended and multiple-choice questions, answer hidden until you commit
+- **Adjustable depth** — supports `eli5` / `eli14` / `elii` (explain like I'm five / fourteen / an intern)
+- **Won't let you off the hook** — session doesn't end until every checklist item is demonstrably understood
 
 ## Install
 
-### Claude Code
-
-Clone it into your skills directory:
+### Claude Code (global)
 
 ```bash
 git clone https://github.com/apxxrv/session-teacher.git ~/.claude/skills/session-teacher
 ```
 
-Or for a single project only:
+### Claude Code (project-only)
 
 ```bash
 git clone https://github.com/apxxrv/session-teacher.git .claude/skills/session-teacher
 ```
 
-The skill itself lives in `session-teacher/SKILL.md`. If you cloned the whole repo, point your skills dir at that subfolder, or just copy it:
-
-```bash
-cp -r session-teacher ~/.claude/skills/
-```
+> The skill itself lives in `session-teacher/SKILL.md`. If you cloned the whole repo, point your skills dir at that subfolder, or just copy it:
+>
+> ```bash
+> cp -r session-teacher ~/.claude/skills/
+> ```
 
 ### Claude.ai
 
-Upload the `session-teacher` folder under Settings to Capabilities to Skills (paid plans).
+Upload the `session-teacher` folder under **Settings → Capabilities → Skills** (paid plans).
 
-## Use it
+## Usage
 
 Say something like:
 
-> teach me what we just built and quiz me until I actually get it
+> teach me what we just did and quiz me until I actually get it
 
 > walk me through this PR and don't let me off the hook
 
 > I don't really understand why this works, explain it properly
+
+> make sure I understand this codebase change
+
+The skill triggers automatically when you imply you want to learn deeply — you don't need to say "teach" explicitly.
+
+## How it works
+
+1. **Assesses** — asks you to restate what you currently understand
+2. **Teaches** — fills gaps one stage at a time (problem → solution → broader context)
+3. **Quizzes** — checks understanding with real questions, doesn't reveal answers until you commit
+4. **Loops** — wrong answer = go back, find the gap, re-explain, re-quiz
+5. **Exits** — only when every item on the checklist is demonstrably understood
+
+## Credits
+
+- Original prompt by **Suzanne** at Anthropic
+- Shared publicly by [Thariq](https://x.com/trq212) (Jun 1, 2026)
+- Packaged as a skill by [@apxxrv](https://github.com/apxxrv)
 
 ## License
 
