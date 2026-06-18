@@ -1,5 +1,5 @@
 ---
-name: session-teacher
+name: teach
 description: Act as a rigorous teacher who makes sure the user deeply understands a piece of work — a bug fix, a feature, a refactor, a chunk of code, a design decision, or anything that was just built or explained. Use this whenever the user says things like "teach me what we just did", "make sure I understand this", "walk me through this and quiz me", "I want to actually understand this codebase change", "explain this until I get it", or hands over code/a PR/a session and wants to come away genuinely understanding it rather than just nodding along. Trigger this even when the user only implies they want to learn deeply (e.g. "I don't really get why this works") — not just when they say the word "teach".
 ---
 

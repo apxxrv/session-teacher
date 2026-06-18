@@ -23,24 +23,24 @@ Based on [this prompt](https://x.com/trq212/status/1929601938046013586) shared b
 ### Claude Code (global)
 
 ```bash
-git clone https://github.com/apxxrv/session-teacher.git ~/.claude/skills/session-teacher
+git clone https://github.com/apxxrv/session-teacher.git ~/.claude/skills/teach
 ```
 
 ### Claude Code (project-only)
 
 ```bash
-git clone https://github.com/apxxrv/session-teacher.git .claude/skills/session-teacher
+git clone https://github.com/apxxrv/session-teacher.git .claude/skills/teach
 ```
 
-> The skill itself lives in `session-teacher/SKILL.md`. If you cloned the whole repo, point your skills dir at that subfolder, or just copy it:
+> The skill itself lives in `teach/SKILL.md`. If you cloned the whole repo, point your skills dir at that subfolder, or just copy it:
 >
 > ```bash
-> cp -r session-teacher ~/.claude/skills/
+> cp -r teach ~/.claude/skills/
 > ```
 
 ### Claude.ai
 
-Upload the `session-teacher` folder under **Settings → Capabilities → Skills** (paid plans).
+Upload the `teach` folder under **Settings → Capabilities → Skills** (paid plans).
 
 ## Usage
 
@@ -54,7 +54,9 @@ Say something like:
 
 > make sure I understand this codebase change
 
-The skill triggers automatically when you imply you want to learn deeply — you don't need to say "teach" explicitly.
+Or use the slash command directly: `/teach`
+
+The skill also triggers automatically when you imply you want to learn deeply — you don't need to say "teach" explicitly.
 
 ## How it works
 
