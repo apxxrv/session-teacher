@@ -20,23 +20,24 @@ Based on [this prompt](https://x.com/trq212/status/1929601938046013586) shared b
 
 ## Install
 
-### Claude Code (global)
+### Claude Code
+
+From a terminal, clone the repo and copy **only** the `teach` directory. For a global install:
 
 ```bash
-git clone https://github.com/apxxrv/session-teacher.git ~/.claude/skills/teach
+git clone --depth 1 https://github.com/apxxrv/session-teacher.git
+mkdir -p ~/.claude/skills/teach
+cp -n session-teacher/teach/SKILL.md ~/.claude/skills/teach/SKILL.md
 ```
 
-### Claude Code (project-only)
+For a project-only install, run this from the project root instead:
 
 ```bash
-git clone https://github.com/apxxrv/session-teacher.git .claude/skills/teach
+mkdir -p .claude/skills/teach
+curl -fsSL https://raw.githubusercontent.com/apxxrv/session-teacher/main/teach/SKILL.md -o .claude/skills/teach/SKILL.md
 ```
 
-> The skill itself lives in `teach/SKILL.md`. If you cloned the whole repo, point your skills dir at that subfolder, or just copy it:
->
-> ```bash
-> cp -r teach ~/.claude/skills/
-> ```
+The final path should end in `skills/teach/SKILL.md`, with just one `teach` directory. Start a new Claude Code session and type `/teach` to check that it appears.
 
 ### Claude.ai
 
